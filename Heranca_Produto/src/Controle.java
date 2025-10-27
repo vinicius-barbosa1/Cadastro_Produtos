@@ -1,5 +1,6 @@
+import java.time.LocalDate;
 import java.util.ArrayList;
-public class Controle {
+public class Controle extends Produto {
     private ArrayList<Produto> listaProdutos = new ArrayList<>();
     Produto p = new Produto();
     public void cadastrarProdutos(Produto produto/*Passa o produto aqui como parametro para adicionar a lista*/){
@@ -50,11 +51,30 @@ public class Controle {
     }
 
     public void listarNaoPereciveis() {
-
+        for(Produto produto : listaProdutos){
+            if(produto instanceof ProdutoNaoPerecivel){
+                ProdutoNaoPerecivel naoPerecivel = (ProdutoNaoPerecivel) produto;
+                if (naoPerecivel.getCategoria() != null){
+                    naoPerecivel.exibirInformacoes();
+                }
+            }
+        }
     }
 
     public double calcularValorTotalEstoque() {
-        return 0;
+        double valorTotal = 0;
+        LocalDate agora = LocalDate.now();
+        for (Produto produto : listaProdutos){
+            if(produto instanceof ProdutoPerecivel){
+                ProdutoPerecivel perecivel = (ProdutoPerecivel) produto;
+                if(perecivel.getDataValidade().isBefore(agora) || perecivel.getDataValidade() == null){
+                    double valorProdutoVencido = produto.getPreco() * produto.getQuantidade();
+                    valorTotal -= valorProdutoVencido;
+                }
+            }
+            valorTotal += produto.calcularValorEstoque();
+        }
+        return valorTotal;
     }
 
 }

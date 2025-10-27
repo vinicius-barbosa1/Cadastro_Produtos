@@ -58,7 +58,7 @@ public class Main {
 
                 case 2:
                     cadastroPadrao();
-                    System.out.println("Digite a categoria: ");
+                    System.out.print("Digite a categoria: ");
                     String categoria = scanner.next();
                     Produto produtoNaoPerecivel = new ProdutoNaoPerecivel(nomeProduto, preco, quantidade, categoria);
                     controleLista.cadastrarProdutos(produtoNaoPerecivel);
@@ -80,9 +80,11 @@ public class Main {
                     break;
                 case 6:
                     System.out.println("Listar NÃO pereciveis");
+                    controleLista.listarNaoPereciveis();
                     break;
                 case 7:
                     System.out.println("Exibir valor total estoque");
+                    System.out.println("O valor total do estoque válido é: R$" + controleLista.calcularValorTotalEstoque());
                     break;
                 case 0:
                     System.out.println("Saindo...");
