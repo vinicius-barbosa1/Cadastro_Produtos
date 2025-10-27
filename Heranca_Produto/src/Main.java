@@ -27,7 +27,7 @@ public class Main {
             System.out.println("7. Exibir valor total em estoque");
             System.out.println("0. Sair");
             System.out.println("========================================");
-            System.out.println("Digite sua opção: ");
+            System.out.print("Digite sua opção: ");
             opcao = scanner.nextInt();
 
             switch (opcao){
@@ -51,10 +51,8 @@ public class Main {
                     catch (Exception e){
                         System.out.println("Impossivel cadastrar esse produto. Erro inesperado: " + e.getMessage());
                     }
+                    teclaEnter();
                     break;
-
-
-
 
                 case 2:
                     cadastroPadrao();
@@ -63,28 +61,32 @@ public class Main {
                     Produto produtoNaoPerecivel = new ProdutoNaoPerecivel(nomeProduto, preco, quantidade, categoria);
                     controleLista.cadastrarProdutos(produtoNaoPerecivel);
                     produtoNaoPerecivel.exibirInformacoes();
-                    // System.out.println("Cadastro NÃO perecivel");
+                    teclaEnter();
                     break;
                 case 3:
-                    //System.out.println("Listar todos");
                     controleLista.listarProdutos();
+                    teclaEnter();
                     break;
                 case 4:
-                    System.out.println("Pesquisar por código");
+                    System.out.println("---Pesquisar por código---");
                     int cod = scanner.nextInt();
                     controleLista.pesquisarPorCodigo(cod);
+                    teclaEnter();
                     break;
                 case 5:
-                    System.out.println("Listar pereciveis");
+                    System.out.println("---Listar pereciveis---");
                     controleLista.listarPereciveis();
+                    teclaEnter();
                     break;
                 case 6:
-                    System.out.println("Listar NÃO pereciveis");
+                    System.out.println("---Listar NÃO pereciveis---");
                     controleLista.listarNaoPereciveis();
+                    teclaEnter();
                     break;
                 case 7:
-                    System.out.println("Exibir valor total estoque");
+                    System.out.println("---Exibir valor total estoque---");
                     System.out.println("O valor total do estoque válido é: R$" + controleLista.calcularValorTotalEstoque());
+                    teclaEnter();
                     break;
                 case 0:
                     System.out.println("Saindo...");
@@ -125,6 +127,12 @@ public class Main {
                     "' não está no padrão esperado '" + padrao + "'.");
             return null;
         }
+    }
+
+    public static void teclaEnter() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Tecle ENTER para continuar");
+        scanner.nextLine();
     }
 
 }

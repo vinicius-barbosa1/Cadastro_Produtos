@@ -3,12 +3,10 @@ public class Produto {
     protected String nome;
     protected double preco;
     protected int quantidade;
-    protected static int contadorCodigo = 0;
+    protected static int contadorCodigo = -2;
 
     public Produto() {
-//		gerarCodigo();
         this.codigo = gerarCodigo();
-        System.out.println("Produto foi criado.");
     }
 
     public Produto(String nome, double preco) {

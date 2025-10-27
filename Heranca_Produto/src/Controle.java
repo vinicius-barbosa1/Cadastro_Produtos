@@ -14,15 +14,14 @@ public class Controle extends Produto {
         // listaProdutos.add(/* produto que é instanciado na main*/);
     }
 
-    public void /*Produto*/ pesquisarPorCodigo(int cod) {
-
+    public void pesquisarPorCodigo(int cod) {
         for(Produto produto : listaProdutos) {
             int codigo = produto.getCodigo();
             if(codigo == cod) {
                 System.out.println("Produto Encontrado!");
                 produto.exibirInformacoes();
             }else {
-                //System.out.println("Produto não encontrado!");
+               System.out.println("Produto não encontrado!");
             }
         }
     }
